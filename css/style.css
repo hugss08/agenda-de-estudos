@@ -1,0 +1,60 @@
+/* Agenda de Estudos - meus estilos (o resto vem do Bootstrap, no tema escuro) */
+
+/* Cores que eu uso na página toda */
+:root {
+  --fundo: #0d1017;
+  --painel: #161b26;
+  --borda: #262d3d;
+  --roxo: #8b5cf6;
+  --ciano: #22d3ee;
+}
+
+body {
+  background-color: var(--fundo);
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(139, 92, 246, 0.18), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(34, 211, 238, 0.12), transparent 35%);
+  background-attachment: fixed;
+}
+
+/* Navbar com fundo de vidro */
+.topo {
+  background-color: rgba(13, 16, 23, 0.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--roxo), var(--ciano));
+}
+
+/* Bloco do topo da página */
+.hero {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(34, 211, 238, 0.08));
+  border: 1px solid var(--borda);
+}
+
+.texto-destaque {
+  color: var(--ciano);
+  letter-spacing: 0.08em;
+}
+
+/* Caixas escuras (formulário, busca, modal) */
+.painel {
+  background-color: var(--painel);
+  border: 1px solid var(--borda);
+}
+
+.rodape {
+  border-top: 1px solid var(--borda);
+  background-color: rgba(13, 16, 23, 0.6);
+}
