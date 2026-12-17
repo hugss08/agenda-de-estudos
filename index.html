@@ -26,40 +26,45 @@
       <p class="text-uppercase small fw-semibold texto-destaque mb-1">Semestre 2026.2</p>
       <h1 class="h2 fw-bold mb-2">Organize suas entregas</h1>
       <p class="text-body-secondary mb-0">Cadastre as atividades, acompanhe o que falta e marque o que já foi feito.</p>
-
-      <div class="row g-2 g-sm-3 mt-3">
-        <div class="col-4">
-          <div class="contador">
-            <span id="contadorTotal" class="numero">0</span>
-            <span class="rotulo">Total</span>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="contador">
-            <span id="contadorPendentes" class="numero text-warning">0</span>
-            <span class="rotulo">Pendentes</span>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="contador">
-            <span id="contadorConcluidas" class="numero text-success">0</span>
-            <span class="rotulo">Concluídas</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="d-flex align-items-center gap-2 mt-3">
-        <div class="progress flex-grow-1" role="progressbar" aria-label="Progresso das atividades">
-          <div id="barraProgresso" class="progress-bar barra-destaque" style="width: 0%"></div>
-        </div>
-        <span id="textoProgresso" class="small text-body-secondary">0%</span>
-      </div>
     </header>
 
     <div class="row g-4">
 
-      <section class="col-12 col-lg-4">
-        <div class="card painel coluna-form">
+      <aside class="col-12 col-lg-4 order-lg-2">
+        <div class="card painel mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-semibold mb-3">Seu progresso</h2>
+            <div class="row g-2">
+              <div class="col-4">
+                <div class="contador">
+                  <span id="contadorTotal" class="numero">0</span>
+                  <span class="rotulo">Total</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="contador">
+                  <span id="contadorPendentes" class="numero text-warning">0</span>
+                  <span class="rotulo">Pendentes</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="contador">
+                  <span id="contadorConcluidas" class="numero text-success">0</span>
+                  <span class="rotulo">Concluídas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 mt-3">
+              <div class="progress flex-grow-1" role="progressbar" aria-label="Progresso das atividades">
+                <div id="barraProgresso" class="progress-bar barra-destaque" style="width: 0%"></div>
+              </div>
+              <span id="textoProgresso" class="small text-body-secondary">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card painel">
           <div class="card-body p-4">
             <h2 class="h5 fw-semibold mb-3">Nova atividade</h2>
 
@@ -100,9 +105,9 @@
             <div id="alertaSucesso" class="alert alert-success mt-3 mb-0 d-none" role="alert"></div>
           </div>
         </div>
-      </section>
+      </aside>
 
-      <section class="col-12 col-lg-8">
+      <section class="col-12 col-lg-8 order-lg-1">
         <h2 class="h5 fw-semibold mb-3">Minhas atividades</h2>
 
         <div class="painel rounded-4 p-3 mb-3">

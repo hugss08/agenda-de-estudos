@@ -66,13 +66,6 @@ body {
   filter: brightness(1.15);
 }
 
-@media (min-width: 992px) {
-  .coluna-form {
-    position: sticky;
-    top: 84px;
-  }
-}
-
 .atividade {
   background-color: var(--painel);
   border: 1px solid var(--borda);
@@ -149,7 +142,7 @@ body {
   padding: 12px 8px;
   text-align: center;
   border-radius: 14px;
-  background-color: rgba(13, 16, 23, 0.55);
+  background-color: var(--fundo);
   border: 1px solid var(--borda);
 }
 
