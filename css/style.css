@@ -144,3 +144,33 @@ body {
   text-decoration: line-through;
   opacity: 0.6;
 }
+
+.contador {
+  padding: 12px 8px;
+  text-align: center;
+  border-radius: 14px;
+  background-color: rgba(13, 16, 23, 0.55);
+  border: 1px solid var(--borda);
+}
+
+.contador .numero {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.contador .rotulo {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+}
+
+.progress {
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.barra-destaque {
+  background: linear-gradient(90deg, var(--roxo), var(--ciano));
+}

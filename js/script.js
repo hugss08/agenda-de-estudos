@@ -41,6 +41,15 @@ const alertaSucesso = document.querySelector("#alertaSucesso");
 const nomeExcluir = document.querySelector("#nomeExcluir");
 const btnConfirmarExclusao = document.querySelector("#btnConfirmarExclusao");
 
+const inputBusca = document.querySelector("#inputBusca");
+const filtroPrioridade = document.querySelector("#filtroPrioridade");
+const mensagemVazia = document.querySelector("#mensagemVazia");
+const contadorTotal = document.querySelector("#contadorTotal");
+const contadorPendentes = document.querySelector("#contadorPendentes");
+const contadorConcluidas = document.querySelector("#contadorConcluidas");
+const barraProgresso = document.querySelector("#barraProgresso");
+const textoProgresso = document.querySelector("#textoProgresso");
+
 function formatarData(data) {
   const partes = data.split("-");
   return partes[2] + "/" + partes[1] + "/" + partes[0];
@@ -171,9 +180,47 @@ function criarCard(item) {
 function mostrarAtividades() {
   listaAtividades.innerHTML = "";
 
-  atividades.forEach(function (item) {
+  const textoBusca = inputBusca.value.trim().toLowerCase();
+  const prioridadeEscolhida = filtroPrioridade.value;
+
+  const atividadesFiltradas = atividades.filter(function (item) {
+    const textoDoItem = (item.disciplina + " " + item.atividade).toLowerCase();
+    const passouNaBusca = textoDoItem.includes(textoBusca);
+    const passouNoFiltro = prioridadeEscolhida === "Todas" || item.prioridade === prioridadeEscolhida;
+    return passouNaBusca && passouNoFiltro;
+  });
+
+  if (atividadesFiltradas.length === 0) {
+    mensagemVazia.classList.remove("d-none");
+  } else {
+    mensagemVazia.classList.add("d-none");
+  }
+
+  atividadesFiltradas.forEach(function (item) {
     listaAtividades.appendChild(criarCard(item));
   });
+
+  atualizarContadores();
+}
+
+function atualizarContadores() {
+  let concluidas = 0;
+  atividades.forEach(function (item) {
+    if (item.concluida) {
+      concluidas++;
+    }
+  });
+
+  contadorTotal.textContent = atividades.length;
+  contadorConcluidas.textContent = concluidas;
+  contadorPendentes.textContent = atividades.length - concluidas;
+
+  let porcentagem = 0;
+  if (atividades.length > 0) {
+    porcentagem = Math.round((concluidas / atividades.length) * 100);
+  }
+  barraProgresso.style.width = porcentagem + "%";
+  textoProgresso.textContent = porcentagem + "%";
 }
 
 function mostrarErro(campo, idDoErro, mensagem) {
@@ -291,5 +338,7 @@ function excluirAtividade() {
 
 formAtividade.addEventListener("submit", cadastrarAtividade);
 btnConfirmarExclusao.addEventListener("click", excluirAtividade);
+inputBusca.addEventListener("input", mostrarAtividades);
+filtroPrioridade.addEventListener("change", mostrarAtividades);
 
 mostrarAtividades();
