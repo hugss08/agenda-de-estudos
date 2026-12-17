@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agenda de Estudos</title>
 
-  <!-- Bootstrap 5.3 (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <!-- Meu CSS (vem depois do Bootstrap para poder mudar o que ele faz) -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-  <!-- Navbar -->
   <nav class="navbar sticky-top topo">
     <div class="container">
       <span class="navbar-brand d-flex align-items-center gap-2 mb-0">
@@ -25,7 +22,6 @@
 
   <main class="container py-4 flex-grow-1">
 
-    <!-- Topo da página -->
     <header class="hero rounded-4 p-4 mb-4">
       <p class="text-uppercase small fw-semibold texto-destaque mb-1">Semestre 2026.2</p>
       <h1 class="h2 fw-bold mb-2">Organize suas entregas</h1>
@@ -34,34 +30,58 @@
 
     <div class="row g-4">
 
-      <!-- Coluna do formulário -->
       <section class="col-12 col-lg-4">
         <div class="card painel coluna-form">
           <div class="card-body p-4">
             <h2 class="h5 fw-semibold mb-3">Nova atividade</h2>
-            <p class="text-body-secondary mb-0">Em breve: formulário de cadastro.</p>
+
+            <form id="formAtividade">
+              <div class="mb-3">
+                <label for="inputDisciplina" class="form-label">Disciplina</label>
+                <input type="text" id="inputDisciplina" class="form-control" placeholder="Ex.: Estrutura de Dados">
+              </div>
+
+              <div class="mb-3">
+                <label for="inputAtividade" class="form-label">Atividade</label>
+                <input type="text" id="inputAtividade" class="form-control" placeholder="Ex.: Lista de exercícios">
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-sm-6 col-lg-12 col-xl-6">
+                  <label for="inputData" class="form-label">Data de entrega</label>
+                  <input type="date" id="inputData" class="form-control">
+                </div>
+                <div class="col-12 col-sm-6 col-lg-12 col-xl-6">
+                  <label for="selectPrioridade" class="form-label">Prioridade</label>
+                  <select id="selectPrioridade" class="form-select">
+                    <option value="" selected disabled>Selecione</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Média">Média</option>
+                    <option value="Baixa">Baixa</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-destaque w-100 py-2">+ Cadastrar atividade</button>
+            </form>
           </div>
         </div>
       </section>
 
-      <!-- Coluna das atividades -->
       <section class="col-12 col-lg-8">
         <h2 class="h5 fw-semibold mb-3">Minhas atividades</h2>
 
-        <!-- Os cards são criados pelo JavaScript aqui dentro -->
         <div id="listaAtividades" class="row g-3"></div>
       </section>
 
     </div>
   </main>
 
-  <!-- Rodapé -->
   <footer class="rodape text-center py-4">
     <p class="mb-1">Desenvolvido por <strong>Hugo Henrique Borges Costa</strong></p>
     <small class="text-body-secondary">IFPI · Campus São Raimundo Nonato · Sistemas para Internet · 2026</small>
   </footer>
 
-  <!-- JavaScript do Bootstrap (faz o modal funcionar) e depois o meu -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="js/script.js"></script>
 </body>
