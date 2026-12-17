@@ -83,6 +83,24 @@
     </div>
   </main>
 
+  <div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="tituloModalExcluir" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content painel">
+        <div class="modal-header border-0">
+          <h2 class="modal-title fs-5" id="tituloModalExcluir">Excluir atividade?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          A atividade <strong id="nomeExcluir"></strong> vai sair da sua agenda.
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnConfirmarExclusao" class="btn btn-danger" data-bs-dismiss="modal">Sim, excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="rodape text-center py-4">
     <p class="mb-1">Desenvolvido por <strong>Hugo Henrique Borges Costa</strong></p>
     <small class="text-body-secondary">IFPI · Campus São Raimundo Nonato · Sistemas para Internet · 2026</small>

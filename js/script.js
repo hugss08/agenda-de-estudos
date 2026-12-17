@@ -27,6 +27,8 @@ let atividades = [
 
 let proximoId = 4;
 
+let idParaExcluir = null;
+
 const listaAtividades = document.querySelector("#listaAtividades");
 
 const formAtividade = document.querySelector("#formAtividade");
@@ -35,6 +37,9 @@ const inputAtividade = document.querySelector("#inputAtividade");
 const inputData = document.querySelector("#inputData");
 const selectPrioridade = document.querySelector("#selectPrioridade");
 const alertaSucesso = document.querySelector("#alertaSucesso");
+
+const nomeExcluir = document.querySelector("#nomeExcluir");
+const btnConfirmarExclusao = document.querySelector("#btnConfirmarExclusao");
 
 function formatarData(data) {
   const partes = data.split("-");
@@ -73,6 +78,9 @@ function criarCard(item) {
 
   const card = document.createElement("div");
   card.className = "card atividade h-100 " + faixaDaPrioridade(item.prioridade);
+  if (item.concluida) {
+    card.classList.add("concluida");
+  }
 
   const corpo = document.createElement("div");
   corpo.className = "card-body d-flex gap-3";
@@ -116,9 +124,46 @@ function criarCard(item) {
   textos.appendChild(data);
   textos.appendChild(prioridade);
 
+  if (item.concluida) {
+    const status = document.createElement("span");
+    status.className = "badge text-bg-success ms-1";
+    status.textContent = "Concluída";
+    textos.appendChild(status);
+  }
+
+  const rodape = document.createElement("div");
+  rodape.className = "card-footer bg-transparent d-flex gap-2";
+
+  const btnConcluir = document.createElement("button");
+  btnConcluir.type = "button";
+  if (item.concluida) {
+    btnConcluir.className = "btn btn-outline-light btn-sm";
+    btnConcluir.textContent = "Desfazer";
+  } else {
+    btnConcluir.className = "btn btn-success btn-sm";
+    btnConcluir.textContent = "Concluir";
+  }
+  btnConcluir.addEventListener("click", function () {
+    concluirAtividade(item.id);
+  });
+
+  const btnExcluir = document.createElement("button");
+  btnExcluir.type = "button";
+  btnExcluir.className = "btn btn-outline-danger btn-sm";
+  btnExcluir.textContent = "Excluir";
+  btnExcluir.setAttribute("data-bs-toggle", "modal");
+  btnExcluir.setAttribute("data-bs-target", "#modalExcluir");
+  btnExcluir.addEventListener("click", function () {
+    prepararExclusao(item);
+  });
+
+  rodape.appendChild(btnConcluir);
+  rodape.appendChild(btnExcluir);
+
   corpo.appendChild(caixaData);
   corpo.appendChild(textos);
   card.appendChild(corpo);
+  card.appendChild(rodape);
   coluna.appendChild(card);
   return coluna;
 }
@@ -223,6 +268,28 @@ function cadastrarAtividade(evento) {
   mostrarAtividades();
 }
 
+function concluirAtividade(id) {
+  const item = atividades.find(function (atividade) {
+    return atividade.id === id;
+  });
+  item.concluida = !item.concluida;
+  mostrarAtividades();
+}
+
+function prepararExclusao(item) {
+  idParaExcluir = item.id;
+  nomeExcluir.textContent = item.atividade;
+}
+
+function excluirAtividade() {
+  atividades = atividades.filter(function (atividade) {
+    return atividade.id !== idParaExcluir;
+  });
+  idParaExcluir = null;
+  mostrarAtividades();
+}
+
 formAtividade.addEventListener("submit", cadastrarAtividade);
+btnConfirmarExclusao.addEventListener("click", excluirAtividade);
 
 mostrarAtividades();

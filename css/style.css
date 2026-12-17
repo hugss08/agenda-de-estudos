@@ -132,3 +132,15 @@ body {
   background-color: rgba(34, 211, 238, 0.2);
   color: var(--ciano);
 }
+
+.atividade.concluida {
+  border: 2px solid var(--bs-success);
+  border-left-width: 5px;
+  background-color: rgba(25, 135, 84, 0.12);
+}
+
+.atividade.concluida .card-title,
+.atividade.concluida .disciplina {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
