@@ -174,3 +174,20 @@ body {
 .barra-destaque {
   background: linear-gradient(90deg, var(--roxo), var(--ciano));
 }
+
+.card-title,
+.disciplina,
+#alertaSucesso,
+#nomeExcluir {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .hero {
+    padding: 1.25rem !important;
+  }
+
+  .contador .numero {
+    font-size: 1.3rem;
+  }
+}
