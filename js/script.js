@@ -25,7 +25,16 @@ let atividades = [
   }
 ];
 
+let proximoId = 4;
+
 const listaAtividades = document.querySelector("#listaAtividades");
+
+const formAtividade = document.querySelector("#formAtividade");
+const inputDisciplina = document.querySelector("#inputDisciplina");
+const inputAtividade = document.querySelector("#inputAtividade");
+const inputData = document.querySelector("#inputData");
+const selectPrioridade = document.querySelector("#selectPrioridade");
+const alertaSucesso = document.querySelector("#alertaSucesso");
 
 function formatarData(data) {
   const partes = data.split("-");
@@ -121,5 +130,99 @@ function mostrarAtividades() {
     listaAtividades.appendChild(criarCard(item));
   });
 }
+
+function mostrarErro(campo, idDoErro, mensagem) {
+  campo.classList.add("is-invalid");
+  document.querySelector(idDoErro).textContent = mensagem;
+}
+
+function limparErros() {
+  inputDisciplina.classList.remove("is-invalid");
+  inputAtividade.classList.remove("is-invalid");
+  inputData.classList.remove("is-invalid");
+  selectPrioridade.classList.remove("is-invalid");
+
+  document.querySelector("#erroDisciplina").textContent = "";
+  document.querySelector("#erroAtividade").textContent = "";
+  document.querySelector("#erroData").textContent = "";
+  document.querySelector("#erroPrioridade").textContent = "";
+}
+
+function validarTexto(campo, idDoErro, nomeDoCampo) {
+  const valor = campo.value.trim();
+
+  if (valor === "") {
+    mostrarErro(campo, idDoErro, "Preencha o campo " + nomeDoCampo + ".");
+    return false;
+  }
+  if (valor.length < 3) {
+    mostrarErro(campo, idDoErro, "O campo " + nomeDoCampo + " precisa ter pelo menos 3 caracteres.");
+    return false;
+  }
+  return true;
+}
+
+function validarFormulario() {
+  limparErros();
+  let valido = true;
+
+  if (!validarTexto(inputDisciplina, "#erroDisciplina", "Disciplina")) {
+    valido = false;
+  }
+  if (!validarTexto(inputAtividade, "#erroAtividade", "Atividade")) {
+    valido = false;
+  }
+  if (inputData.value === "") {
+    mostrarErro(inputData, "#erroData", "Escolha a data de entrega.");
+    valido = false;
+  }
+  if (selectPrioridade.value === "") {
+    mostrarErro(selectPrioridade, "#erroPrioridade", "Escolha a prioridade.");
+    valido = false;
+  }
+
+  return valido;
+}
+
+let tempoDoAlerta;
+
+function mostrarAlerta(mensagem) {
+  alertaSucesso.textContent = mensagem;
+  alertaSucesso.classList.remove("d-none");
+
+  clearTimeout(tempoDoAlerta);
+  tempoDoAlerta = setTimeout(esconderAlerta, 4000);
+}
+
+function esconderAlerta() {
+  alertaSucesso.classList.add("d-none");
+}
+
+function cadastrarAtividade(evento) {
+  evento.preventDefault();
+  esconderAlerta();
+
+  if (!validarFormulario()) {
+    return;
+  }
+
+  const novaAtividade = {
+    id: proximoId,
+    disciplina: inputDisciplina.value.trim(),
+    atividade: inputAtividade.value.trim(),
+    data: inputData.value,
+    prioridade: selectPrioridade.value,
+    concluida: false
+  };
+
+  atividades.push(novaAtividade);
+  proximoId++;
+
+  formAtividade.reset();
+  mostrarAlerta("Atividade \"" + novaAtividade.atividade + "\" cadastrada com sucesso!");
+  mostrarAtividades();
+}
+
+formAtividade.addEventListener("submit", cadastrarAtividade);
 
 mostrarAtividades();

@@ -35,21 +35,24 @@
           <div class="card-body p-4">
             <h2 class="h5 fw-semibold mb-3">Nova atividade</h2>
 
-            <form id="formAtividade">
+            <form id="formAtividade" novalidate>
               <div class="mb-3">
                 <label for="inputDisciplina" class="form-label">Disciplina</label>
                 <input type="text" id="inputDisciplina" class="form-control" placeholder="Ex.: Estrutura de Dados">
+                <small id="erroDisciplina" class="text-danger"></small>
               </div>
 
               <div class="mb-3">
                 <label for="inputAtividade" class="form-label">Atividade</label>
                 <input type="text" id="inputAtividade" class="form-control" placeholder="Ex.: Lista de exercícios">
+                <small id="erroAtividade" class="text-danger"></small>
               </div>
 
               <div class="row g-3 mb-3">
                 <div class="col-12 col-sm-6 col-lg-12 col-xl-6">
                   <label for="inputData" class="form-label">Data de entrega</label>
                   <input type="date" id="inputData" class="form-control">
+                  <small id="erroData" class="text-danger"></small>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-12 col-xl-6">
                   <label for="selectPrioridade" class="form-label">Prioridade</label>
@@ -59,11 +62,14 @@
                     <option value="Média">Média</option>
                     <option value="Baixa">Baixa</option>
                   </select>
+                  <small id="erroPrioridade" class="text-danger"></small>
                 </div>
               </div>
 
               <button type="submit" class="btn btn-destaque w-100 py-2">+ Cadastrar atividade</button>
             </form>
+
+            <div id="alertaSucesso" class="alert alert-success mt-3 mb-0 d-none" role="alert"></div>
           </div>
         </div>
       </section>
